@@ -1,0 +1,654 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quinto Schiappacasse - Agencia de Aduanas</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    animation: {
+                        'bounce-slow': 'bounce 3s infinite',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        @keyframes scroll {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-50%); }
+        }
+        .animate-scroll {
+            animation: scroll 30s linear infinite;
+        }
+        /* Ocultar scrollbar pero permitir scroll */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+</head>
+<body class="bg-white font-sans text-gray-900 overflow-x-hidden">
+
+    <!-- NAVBAR -->
+    <nav id="navbar" class="fixed w-full z-[60] transition-all duration-300 bg-transparent py-5">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center">
+                
+                <!-- Logo e Identidad -->
+                <div class="flex items-center space-x-2 sm:space-x-3">
+                    <div class="w-10 h-10 sm:w-12 sm:h-12 bg-emerald-600 rounded-xl shadow-lg flex items-center justify-center text-white font-bold text-xl">
+                        Q
+                    </div>
+                    <div class="flex flex-col">
+                        <span id="brand-name" class="text-sm sm:text-lg lg:text-xl font-extrabold tracking-tight leading-none text-white transition-colors">
+                            QUINTO SCHIAPPACASSE
+                        </span>
+                        <span id="brand-sub" class="text-[8px] sm:text-[10px] font-bold uppercase tracking-widest mt-0.5 text-emerald-300 transition-colors">
+                            Resolución 785 D.N.A.
+                        </span>
+                    </div>
+                </div>
+
+                <!-- Escritorio Menu -->
+                <div class="hidden lg:flex space-x-6 xl:space-x-8 items-center">
+                    <a href="#inicio" class="nav-link text-xs xl:text-sm font-bold uppercase tracking-wider text-white/90 hover:text-white transition-colors">Inicio</a>
+                    <a href="#nosotros" class="nav-link text-xs xl:text-sm font-bold uppercase tracking-wider text-white/90 hover:text-white transition-colors">Nosotros</a>
+                    <a href="#servicios" class="nav-link text-xs xl:text-sm font-bold uppercase tracking-wider text-white/90 hover:text-white transition-colors">Servicios</a>
+                    <a href="#sedes" class="nav-link text-xs xl:text-sm font-bold uppercase tracking-wider text-white/90 hover:text-white transition-colors">Ubicación</a>
+                    <a href="#contacto" class="nav-link text-xs xl:text-sm font-bold uppercase tracking-wider text-white/90 hover:text-white transition-colors">Contacto</a>
+
+                    <!-- Dropdown Portal -->
+                    <div class="relative">
+                        <button id="portal-btn" class="flex items-center space-x-2 bg-emerald-600 hover:bg-emerald-700 text-white px-5 py-2 rounded-full text-xs xl:text-sm font-bold transition-all shadow-md group">
+                            <i data-lucide="user" class="w-4 h-4"></i>
+                            <span>Portal Clientes</span>
+                            <i data-lucide="chevron-down" id="chevron-icon" class="w-3.5 h-3.5 transition-transform duration-200"></i>
+                        </button>
+
+                        <!-- Dropdown Content -->
+                        <div id="portal-dropdown" class="hidden absolute right-0 mt-2 w-56 bg-white rounded-xl shadow-xl py-2 border border-gray-100 z-50 animate-in fade-in slide-in-from-top-2 duration-200">
+                            <div class="px-4 py-2 border-b border-gray-100 mb-1">
+                                <span class="text-xs font-bold text-gray-400 uppercase tracking-wider">Acceso Seguro</span>
+                            </div>
+                            <button onclick="openLoginModal()" class="w-full text-left px-4 py-2.5 text-sm text-gray-700 hover:bg-emerald-50 hover:text-emerald-700 font-medium flex items-center">
+                                <i data-lucide="lock" class="w-3.5 h-3.5 mr-2"></i> Iniciar Sesión
+                            </button>
+                            <button onclick="openLoginModal()" class="w-full text-left px-4 py-2.5 text-sm text-gray-700 hover:bg-emerald-50 hover:text-emerald-700 font-medium flex items-center">
+                                <i data-lucide="file-check" class="w-3.5 h-3.5 mr-2"></i> Seguimiento Carga
+                            </button>
+                            <a href="#contacto" class="w-full text-left px-4 py-2.5 text-sm text-gray-700 hover:bg-emerald-50 hover:text-emerald-700 font-medium flex items-center">
+                                <i data-lucide="phone" class="w-3.5 h-3.5 mr-2"></i> Soporte
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Móvil Toggle -->
+                <div class="lg:hidden flex items-center">
+                    <button id="mobile-menu-btn" class="p-2 rounded-lg text-white transition-colors">
+                        <i data-lucide="menu" id="menu-icon" class="w-7 h-7"></i>
+                        <i data-lucide="x" id="close-icon" class="w-7 h-7 hidden"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Menu Fullscreen -->
+        <div id="mobile-menu" class="hidden lg:hidden absolute top-full left-0 w-full bg-white transition-all duration-300 ease-in-out border-t border-gray-100 shadow-xl overflow-hidden py-6">
+            <div class="px-4 space-y-4">
+                <a href="#inicio" class="mobile-link block text-gray-800 font-bold text-lg py-3 border-b border-gray-50 active:text-emerald-600 transition-colors">Inicio</a>
+                <a href="#nosotros" class="mobile-link block text-gray-800 font-bold text-lg py-3 border-b border-gray-50 active:text-emerald-600 transition-colors">Nosotros</a>
+                <a href="#servicios" class="mobile-link block text-gray-800 font-bold text-lg py-3 border-b border-gray-50 active:text-emerald-600 transition-colors">Servicios</a>
+                <a href="#sedes" class="mobile-link block text-gray-800 font-bold text-lg py-3 border-b border-gray-50 active:text-emerald-600 transition-colors">Ubicación</a>
+                <a href="#contacto" class="mobile-link block text-gray-800 font-bold text-lg py-3 border-b border-gray-50 active:text-emerald-600 transition-colors">Contacto</a>
+                
+                <button onclick="openLoginModal()" class="w-full bg-emerald-600 text-white py-4 rounded-xl font-bold flex items-center justify-center space-x-2 shadow-lg">
+                    <i data-lucide="user" class="w-5 h-5"></i>
+                    <span>Portal Clientes</span>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- HERO SECTION -->
+    <section id="inicio" class="relative h-[100svh] min-h-[600px] flex items-center overflow-hidden">
+        <div class="absolute inset-0 bg-emerald-950/50 z-10"></div>
+        <div class="absolute inset-0 bg-gradient-to-t from-emerald-950/90 via-transparent to-transparent lg:bg-gradient-to-r z-10"></div>
+        <div class="absolute inset-0">
+            <img 
+                src="https://images.unsplash.com/photo-1578575437130-527eed3abbec?auto=format&fit=crop&q=80&w=2070" 
+                alt="Puerto y logística" 
+                class="w-full h-full object-cover"
+            />
+        </div>
+
+        <div class="relative z-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-white w-full">
+            <div class="max-w-3xl text-center lg:text-left mx-auto lg:mx-0">
+                <span class="inline-block px-4 py-1.5 bg-emerald-600/90 backdrop-blur-md rounded-full text-[10px] sm:text-xs font-bold uppercase tracking-widest mb-6 shadow-lg border border-emerald-400/30">
+                    Excelencia Aduanera desde 1978
+                </span>
+                <h1 class="text-4xl sm:text-5xl md:text-6xl xl:text-7xl font-bold leading-tight mb-6">
+                    Gestión Aduanera <br class="hidden sm:block" />
+                    <span class="text-emerald-400">Sin Fronteras.</span>
+                </h1>
+                <p class="text-base sm:text-lg md:text-xl text-gray-100 mb-8 sm:mb-10 leading-relaxed max-w-2xl mx-auto lg:mx-0 font-medium">
+                    Optimizamos su cadena de suministro con el respaldo legal de Quinto Schiappacasse y un equipo experto en normativa internacional.
+                </p>
+                
+                <div class="flex flex-col sm:flex-row gap-4 sm:gap-6 justify-center lg:justify-start">
+                    <a href="#servicios" class="w-full sm:w-auto bg-white text-emerald-900 px-8 py-4 rounded-xl font-bold text-base sm:text-lg hover:bg-emerald-50 transition-all flex items-center justify-center shadow-xl">
+                        Ver Servicios <i data-lucide="arrow-right" class="ml-2 w-5 h-5"></i>
+                    </a>
+                    <a href="#contacto" class="w-full sm:w-auto bg-emerald-900/30 border border-white/40 backdrop-blur-md px-8 py-4 rounded-xl font-bold text-base sm:text-lg text-white flex items-center justify-center hover:bg-emerald-900/50 transition-colors">
+                        Contáctanos
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECCIÓN NOSOTROS -->
+    <section id="nosotros" class="py-20 md:py-28 bg-white relative overflow-hidden">
+        <div class="absolute top-0 right-0 w-1/3 h-full bg-gray-50 skew-x-12 translate-x-32 hidden lg:block"></div>
+        
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="flex flex-col lg:flex-row gap-12 lg:gap-20 items-center">
+                
+                <!-- Columna Placeholder Imagen -->
+                <div class="w-full lg:w-1/2 relative group">
+                    <div class="absolute -inset-4 bg-gray-100 rounded-[2rem] rotate-3 group-hover:rotate-1 transition-transform duration-500 ease-out"></div>
+                    
+                    <div class="relative rounded-[1.5rem] overflow-hidden shadow-2xl h-[500px] lg:h-[600px] bg-gray-200 flex flex-col items-center justify-center text-gray-400 border-2 border-dashed border-gray-300">
+                        <div class="p-8 bg-white/50 rounded-full mb-4 backdrop-blur-sm">
+                            <i data-lucide="image" class="w-16 h-16 text-gray-400"></i>
+                        </div>
+                        <span class="font-bold uppercase tracking-widest text-sm">Foto Don Quinto</span>
+                        <span class="text-xs mt-2 text-gray-500">(Espacio Reservado)</span>
+                        
+                        <div class="absolute bottom-0 left-0 w-full bg-gradient-to-t from-gray-900/90 to-transparent p-8 pt-24 text-white">
+                            <h3 class="text-2xl font-bold">Quinto Schiappacasse Moreno</h3>
+                            <p class="text-emerald-300 font-medium">Agente de Aduanas - Resol. 785 D.N.A.</p>
+                        </div>
+                    </div>
+
+                    <!-- Badge Flotante -->
+                    <div class="absolute -top-6 -left-6 bg-emerald-600 text-white p-4 rounded-2xl shadow-xl hidden md:block animate-bounce-slow">
+                        <p class="text-3xl font-bold text-center">50+</p>
+                        <p class="text-xs uppercase tracking-wider font-bold">Años de Exp.</p>
+                    </div>
+                </div>
+
+                <!-- Columna Texto -->
+                <div class="w-full lg:w-1/2 space-y-8">
+                    <div>
+                        <span class="text-emerald-600 font-bold uppercase tracking-widest text-sm flex items-center mb-2">
+                            <span class="w-8 h-[2px] bg-emerald-600 mr-2"></span> Nuestra Historia
+                        </span>
+                        <h2 class="text-4xl lg:text-5xl font-bold text-gray-900 leading-tight">
+                            Liderazgo y <span class="text-emerald-700">Trayectoria.</span>
+                        </h2>
+                        <p class="text-lg text-gray-600 mt-6 leading-relaxed">
+                            Con más de 20 años de operación directa bajo su propia firma y una vida dedicada al servicio público y privado, nuestra agencia se erige como un pilar de confianza en el comercio exterior chileno.
+                        </p>
+                        <p class="text-gray-600 mt-4 leading-relaxed">
+                            Nuestra agencia está autorizada para actuar en <strong>todas las Aduanas del Territorio Nacional</strong>, combinando un profundo conocimiento de la normativa legal con una ejecución técnica impecable.
+                        </p>
+                    </div>
+
+                    <div class="bg-gray-50 p-6 rounded-2xl border border-gray-100 shadow-sm">
+                        <h4 class="font-bold text-gray-900 mb-4 flex items-center">
+                            <i data-lucide="award" class="text-emerald-600 mr-2 w-5 h-5"></i> Formación y Experiencia
+                        </h4>
+                        <ul class="space-y-4">
+                            <li class="flex gap-3 text-sm text-gray-700">
+                                <i data-lucide="graduation-cap" class="text-emerald-500 shrink-0 mt-0.5 w-[18px] h-[18px]"></i>
+                                <div>
+                                    <span class="font-bold block">Administrador Público (1972)</span>
+                                    Universidad de Chile de Valparaíso.
+                                </div>
+                            </li>
+                            <li class="flex gap-3 text-sm text-gray-700">
+                                <i data-lucide="file-check" class="text-emerald-500 shrink-0 mt-0.5 w-[18px] h-[18px]"></i>
+                                <div>
+                                    <span class="font-bold block">Vista de Aduanas (1978)</span>
+                                    Título Profesional otorgado por el Servicio Nacional de Aduanas.
+                                </div>
+                            </li>
+                            <li class="flex gap-3 text-sm text-gray-700">
+                                <i data-lucide="briefcase" class="text-emerald-500 shrink-0 mt-0.5 w-[18px] h-[18px]"></i>
+                                <div>
+                                    <span class="font-bold block">Jefatura Departamento Importaciones</span>
+                                    Aduana Metropolitana (Cargo directivo ejercido hasta 1985).
+                                </div>
+                            </li>
+                            <li class="flex gap-3 text-sm text-gray-700">
+                                <i data-lucide="book-open" class="text-emerald-500 shrink-0 mt-0.5 w-[18px] h-[18px]"></i>
+                                <div>
+                                    <span class="font-bold block">Docencia Académica</span>
+                                    Profesor de Técnica Aduanera en E.S.C.E.S.
+                                </div>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <div>
+                        <h4 class="font-bold text-gray-900 text-sm mb-4 uppercase tracking-wide">Convenios Internacionales y Capacidades</h4>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="px-3 py-1.5 bg-emerald-100 text-emerald-800 rounded-full text-xs font-bold border border-emerald-200">Mercosur</span>
+                            <span class="px-3 py-1.5 bg-emerald-100 text-emerald-800 rounded-full text-xs font-bold border border-emerald-200">Aladi</span>
+                            <span class="px-3 py-1.5 bg-emerald-100 text-emerald-800 rounded-full text-xs font-bold border border-emerald-200">Canadá</span>
+                            <span class="px-3 py-1.5 bg-emerald-100 text-emerald-800 rounded-full text-xs font-bold border border-emerald-200">México</span>
+                            <span class="px-3 py-1.5 bg-emerald-100 text-emerald-800 rounded-full text-xs font-bold border border-emerald-200">C.E.E.</span>
+                            <span class="px-3 py-1.5 bg-emerald-100 text-emerald-800 rounded-full text-xs font-bold border border-emerald-200">Tramitación EDI</span>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SERVICIOS -->
+    <section id="servicios" class="py-16 md:py-24 bg-gray-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-12 md:mb-20">
+                <h2 class="text-3xl md:text-4xl font-bold text-gray-900 mb-4">Soluciones Integrales</h2>
+                <div class="w-20 h-1 bg-emerald-600 mx-auto rounded-full"></div>
+                <p class="mt-4 text-gray-600 max-w-2xl mx-auto">
+                    Servicio personalizado y eficiente en tramitaciones aduaneras, asesoría jurídica y operaciones logísticas complejas.
+                </p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Servicio 1 -->
+                <div class="bg-white rounded-3xl shadow-sm hover:shadow-xl transition-all border border-gray-100 overflow-hidden group">
+                    <div class="h-48 overflow-hidden relative">
+                        <div class="absolute inset-0 bg-emerald-900/30 group-hover:bg-emerald-900/10 transition-all z-10"></div>
+                        <img src="https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?w=800" alt="Export" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+                    </div>
+                    <div class="p-8">
+                        <i data-lucide="ship" class="text-emerald-600 mb-4 w-8 h-8"></i>
+                        <h3 class="text-xl font-bold text-gray-900 mb-4">Exportaciones</h3>
+                        <ul class="space-y-2 text-sm text-gray-600">
+                            <li class="flex items-center"><i data-lucide="check-circle-2" class="text-emerald-500 mr-2 w-4 h-4"></i> Coordinación Naviera/Aérea</li>
+                            <li class="flex items-center"><i data-lucide="check-circle-2" class="text-emerald-500 mr-2 w-4 h-4"></i> Ingreso a Puerto</li>
+                            <li class="flex items-center"><i data-lucide="check-circle-2" class="text-emerald-500 mr-2 w-4 h-4"></i> Certificados de Origen</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Servicio 2 -->
+                <div class="bg-white rounded-3xl shadow-sm hover:shadow-xl transition-all border border-gray-100 overflow-hidden group">
+                    <div class="h-48 overflow-hidden relative">
+                        <div class="absolute inset-0 bg-emerald-900/30 group-hover:bg-emerald-900/10 transition-all z-10"></div>
+                        <img src="https://images.unsplash.com/photo-1565793298595-6a879b1d9492?w=800" alt="Import" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+                    </div>
+                    <div class="p-8">
+                        <i data-lucide="globe" class="text-emerald-600 mb-4 w-8 h-8"></i>
+                        <h3 class="text-xl font-bold text-gray-900 mb-4">Importaciones</h3>
+                        <ul class="space-y-2 text-sm text-gray-600">
+                            <li class="flex items-center"><i data-lucide="check-circle-2" class="text-emerald-500 mr-2 w-4 h-4"></i> Cartas de Crédito</li>
+                            <li class="flex items-center"><i data-lucide="check-circle-2" class="text-emerald-500 mr-2 w-4 h-4"></i> Retiro de Carga</li>
+                            <li class="flex items-center"><i data-lucide="check-circle-2" class="text-emerald-500 mr-2 w-4 h-4"></i> Almacenes Particulares</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Servicio 3 -->
+                <div class="bg-white rounded-3xl shadow-sm hover:shadow-xl transition-all border border-gray-100 overflow-hidden group lg:col-span-1 md:col-span-2">
+                    <div class="h-48 overflow-hidden relative">
+                        <div class="absolute inset-0 bg-emerald-900/30 group-hover:bg-emerald-900/10 transition-all z-10"></div>
+                        <img src="https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?w=800" alt="Asesoría" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+                    </div>
+                    <div class="p-8">
+                        <i data-lucide="briefcase" class="text-emerald-600 mb-4 w-8 h-8"></i>
+                        <h3 class="text-xl font-bold text-gray-900 mb-4">Asesoría & Especiales</h3>
+                        <ul class="space-y-2 text-sm text-gray-600">
+                            <li class="flex items-center"><i data-lucide="check-circle-2" class="text-emerald-500 mr-2 w-4 h-4"></i> Admisiones Temporales</li>
+                            <li class="flex items-center"><i data-lucide="check-circle-2" class="text-emerald-500 mr-2 w-4 h-4"></i> Asesoría Jurídica Aduanera</li>
+                            <li class="flex items-center"><i data-lucide="check-circle-2" class="text-emerald-500 mr-2 w-4 h-4"></i> Tramitaciones Bancarias</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- RUBROS - CARRUSEL -->
+    <section id="clientes" class="py-16 bg-white overflow-hidden border-y border-gray-100">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-10 text-center">
+            <h2 class="text-2xl md:text-3xl font-bold text-gray-900">Industrias que Servimos</h2>
+        </div>
+        <div class="relative w-full">
+            <div id="marquee" class="flex animate-scroll whitespace-nowrap">
+                <!-- Se llenará con JS para asegurar el loop -->
+            </div>
+        </div>
+    </section>
+
+    <!-- SEDE -->
+    <section id="sedes" class="py-16 md:py-24 bg-gray-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center md:text-left mb-12">
+                <h2 class="text-3xl font-bold text-gray-900">Casa Central</h2>
+                <p class="text-gray-500 mt-2">Nuestra base de operaciones estratégica en Santiago.</p>
+            </div>
+            
+            <div class="bg-white rounded-3xl shadow-xl overflow-hidden border border-gray-100">
+                <div class="flex flex-col lg:flex-row h-full">
+                    
+                    <div class="lg:w-1/3 p-8 lg:p-12 flex flex-col justify-center bg-white relative z-10">
+                        <div class="space-y-8">
+                            <div>
+                                <h3 class="text-2xl font-bold text-gray-900 mb-2">Santiago Centro</h3>
+                                <p class="text-gray-500">Oficina Central de Operaciones</p>
+                            </div>
+                            
+                            <div class="space-y-4">
+                                <div class="flex items-start">
+                                    <div class="w-10 h-10 rounded-full bg-emerald-50 flex items-center justify-center text-emerald-600 mr-4 shrink-0">
+                                        <i data-lucide="map-pin" class="w-5 h-5"></i>
+                                    </div>
+                                    <div>
+                                        <p class="text-sm font-bold text-gray-900">Dirección</p>
+                                        <p class="text-sm text-gray-600">Huérfanos 713, Of. 604, Santiago, Región Metropolitana</p>
+                                    </div>
+                                </div>
+
+                                <div class="flex items-start">
+                                    <div class="w-10 h-10 rounded-full bg-emerald-50 flex items-center justify-center text-emerald-600 mr-4 shrink-0">
+                                        <i data-lucide="phone" class="w-5 h-5"></i>
+                                    </div>
+                                    <div>
+                                        <p class="text-sm font-bold text-gray-900">Teléfono</p>
+                                        <p class="text-sm text-gray-600">(56-2) 632 11 86</p>
+                                    </div>
+                                </div>
+
+                                <div class="flex items-start">
+                                    <div class="w-10 h-10 rounded-full bg-emerald-50 flex items-center justify-center text-emerald-600 mr-4 shrink-0">
+                                        <i data-lucide="mail" class="w-5 h-5"></i>
+                                    </div>
+                                    <div>
+                                        <p class="text-sm font-bold text-gray-900">Email</p>
+                                        <p class="text-sm text-gray-600">santiago@qschiappacasse.cl</p>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <a href="https://www.google.com/maps/search/?api=1&query=Hu%C3%A9rfanos+713%2C+Of.+604%2C+Santiago%2C+Regi%C3%B3n+Metropolitana" target="_blank" rel="noreferrer" class="inline-flex items-center text-emerald-600 font-bold hover:text-emerald-800 transition-colors">
+                                Ver en Google Maps <i data-lucide="arrow-right" class="ml-2 w-4 h-4"></i>
+                            </a>
+                        </div>
+                    </div>
+
+                    <div class="lg:w-2/3 h-64 lg:h-auto min-h-[400px] bg-gray-100 relative">
+                        <iframe 
+                            title="Mapa Ubicación"
+                            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3329.283838426868!2d-70.64996842355554!3d-33.44199999708287!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x9662c5a0bd055555%3A0x8f0c5a1a1a1a1a1a!2sHu%C3%A9rfanos%20713%2C%20Santiago%2C%20Regi%C3%B3n%20Metropolitana!5e0!3m2!1ses!2scl!4v1700000000000!5m2!1ses!2scl" 
+                            width="100%" 
+                            height="100%" 
+                            style="border:0; filter: grayscale(0.2);" 
+                            allowfullscreen="" 
+                            loading="lazy" 
+                            referrerpolicy="no-referrer-when-downgrade"
+                            class="absolute inset-0 w-full h-full"
+                        ></iframe>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer id="contacto" class="bg-gray-950 text-gray-400 py-12 md:py-20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10">
+                <div class="lg:col-span-2">
+                    <div class="flex items-center space-x-3 mb-6">
+                        <div class="w-10 h-10 rounded-lg bg-emerald-600/20 text-emerald-500 flex items-center justify-center font-bold">Q</div>
+                        <span class="text-white text-xl font-bold tracking-tight">QUINTO SCHIAPPACASSE</span>
+                    </div>
+                    <p class="max-w-sm text-sm leading-relaxed mb-6">
+                        Soluciones expertas en comercio exterior con una trayectoria impecable y servicio personalizado.
+                    </p>
+                    <div class="flex space-x-4">
+                        <div class="p-2 bg-gray-900 rounded-full hover:text-white cursor-pointer transition-colors"><i data-lucide="mail" class="w-5 h-5"></i></div>
+                        <div class="p-2 bg-gray-900 rounded-full hover:text-white cursor-pointer transition-colors"><i data-lucide="phone" class="w-5 h-5"></i></div>
+                    </div>
+                </div>
+                
+                <div>
+                    <h4 class="text-white font-bold mb-6 text-sm uppercase tracking-widest text-emerald-500">Contacto Directo</h4>
+                    <ul class="space-y-4 text-sm">
+                        <li class="flex items-start">
+                            <i data-lucide="map-pin" class="mr-3 text-emerald-600 flex-shrink-0 w-[18px] h-[18px]"></i>
+                            <span>Huérfanos 713, Of. 604, Santiago</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i data-lucide="mail" class="mr-3 text-emerald-600 flex-shrink-0 w-[18px] h-[18px]"></i>
+                            <span>contacto@qschiappacasse.cl</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="text-white font-bold mb-6 text-sm uppercase tracking-widest text-emerald-500">Horario</h4>
+                    <p class="text-sm">Lunes a Viernes<br />09:00 - 18:30 hrs</p>
+                </div>
+            </div>
+            <div class="mt-16 pt-8 border-t border-gray-900 text-center text-[10px] sm:text-xs">
+                © 2026 Agencia Quinto Schiappacasse. Todos los derechos reservados.
+            </div>
+        </div>
+    </footer>
+
+    <!-- MODAL -->
+    <div id="login-modal" class="fixed inset-0 z-[100] flex items-center justify-center p-4 transition-all duration-300 invisible opacity-0">
+        <div class="absolute inset-0 bg-emerald-950/80 backdrop-blur-sm" onclick="closeLoginModal()"></div>
+        <div id="modal-content" class="relative bg-white w-full max-w-md rounded-3xl overflow-hidden shadow-2xl transition-all duration-300 scale-95 translate-y-10">
+            <div class="bg-emerald-900 p-8 text-white text-center">
+                <i data-lucide="lock" class="mx-auto mb-4 text-emerald-400 w-8 h-8"></i>
+                <h2 class="text-2xl font-bold uppercase">Portal Privado</h2>
+                <p class="text-emerald-200 text-xs mt-2">Ingrese sus credenciales seguras</p>
+            </div>
+            <form class="p-8 space-y-6" onsubmit="event.preventDefault()">
+                <input type="text" placeholder="Usuario" class="w-full px-4 py-3 bg-gray-50 border border-gray-200 rounded-xl focus:ring-2 focus:ring-emerald-500 outline-none">
+                <input type="password" placeholder="Contraseña" class="w-full px-4 py-3 bg-gray-50 border border-gray-200 rounded-xl focus:ring-2 focus:ring-emerald-500 outline-none">
+                <button class="w-full bg-emerald-600 text-white font-bold py-4 rounded-xl shadow-lg active:scale-95 transition-transform">Acceder</button>
+            </form>
+            <button onclick="closeLoginModal()" class="absolute top-4 right-4 text-white/50 hover:text-white">
+                <i data-lucide="x" class="w-6 h-6"></i>
+            </button>
+        </div>
+    </div>
+
+    <!-- SCRIPTS LÓGICA -->
+    <script>
+        // --- 1. Inicializar Iconos ---
+        lucide.createIcons();
+
+        // --- 2. Lógica Scroll Navbar ---
+        const navbar = document.getElementById('navbar');
+        const brandName = document.getElementById('brand-name');
+        const brandSub = document.getElementById('brand-sub');
+        const navLinks = document.querySelectorAll('.nav-link');
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        let isScrolled = false;
+
+        function updateNavbar() {
+            const shouldScroll = window.scrollY > 20;
+            const isMenuOpen = !document.getElementById('mobile-menu').classList.contains('hidden');
+
+            if (shouldScroll || isMenuOpen) {
+                navbar.classList.remove('bg-transparent', 'py-5');
+                navbar.classList.add('bg-white', 'shadow-md', 'py-3');
+                
+                brandName.classList.remove('text-white');
+                brandName.classList.add('text-emerald-900');
+                
+                brandSub.classList.remove('text-emerald-300');
+                brandSub.classList.add('text-emerald-600');
+
+                mobileMenuBtn.classList.remove('text-white');
+                mobileMenuBtn.classList.add('text-emerald-900');
+
+                navLinks.forEach(link => {
+                    link.classList.remove('text-white/90', 'hover:text-white');
+                    link.classList.add('text-gray-700', 'hover:text-emerald-600');
+                });
+            } else {
+                navbar.classList.add('bg-transparent', 'py-5');
+                navbar.classList.remove('bg-white', 'shadow-md', 'py-3');
+                
+                brandName.classList.add('text-white');
+                brandName.classList.remove('text-emerald-900');
+                
+                brandSub.classList.add('text-emerald-300');
+                brandSub.classList.remove('text-emerald-600');
+
+                mobileMenuBtn.classList.add('text-white');
+                mobileMenuBtn.classList.remove('text-emerald-900');
+
+                navLinks.forEach(link => {
+                    link.classList.add('text-white/90', 'hover:text-white');
+                    link.classList.remove('text-gray-700', 'hover:text-emerald-600');
+                });
+            }
+        }
+
+        window.addEventListener('scroll', updateNavbar);
+
+        // --- 3. Lógica Menú Móvil ---
+        const menuIcon = document.getElementById('menu-icon');
+        const closeIcon = document.getElementById('close-icon');
+        const mobileMenu = document.getElementById('mobile-menu');
+
+        mobileMenuBtn.addEventListener('click', () => {
+            const isClosed = mobileMenu.classList.contains('hidden');
+            if (isClosed) {
+                mobileMenu.classList.remove('hidden');
+                menuIcon.classList.add('hidden');
+                closeIcon.classList.remove('hidden');
+            } else {
+                mobileMenu.classList.add('hidden');
+                menuIcon.classList.remove('hidden');
+                closeIcon.classList.add('hidden');
+            }
+            updateNavbar();
+        });
+
+        // Cerrar menú al hacer clic en un link
+        document.querySelectorAll('.mobile-link').forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+                menuIcon.classList.remove('hidden');
+                closeIcon.classList.add('hidden');
+                updateNavbar();
+            });
+        });
+
+        // --- 4. Lógica Dropdown ---
+        const portalBtn = document.getElementById('portal-btn');
+        const portalDropdown = document.getElementById('portal-dropdown');
+        const chevronIcon = document.getElementById('chevron-icon');
+
+        portalBtn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            portalDropdown.classList.toggle('hidden');
+            chevronIcon.classList.toggle('rotate-180');
+        });
+
+        document.addEventListener('click', (e) => {
+            if (!portalBtn.contains(e.target) && !portalDropdown.contains(e.target)) {
+                portalDropdown.classList.add('hidden');
+                chevronIcon.classList.remove('rotate-180');
+            }
+        });
+
+        // --- 5. Lógica Modal ---
+        const loginModal = document.getElementById('login-modal');
+        const modalContent = document.getElementById('modal-content');
+
+        window.openLoginModal = function() {
+            loginModal.classList.remove('invisible', 'opacity-0');
+            loginModal.classList.add('visible', 'opacity-100');
+            modalContent.classList.remove('scale-95', 'translate-y-10');
+            modalContent.classList.add('scale-100', 'translate-y-0');
+            
+            // Cerrar menú móvil o dropdown si están abiertos
+            mobileMenu.classList.add('hidden');
+            portalDropdown.classList.add('hidden');
+            if(!mobileMenu.classList.contains('hidden')) { // Update icons only if menu was open
+                 menuIcon.classList.remove('hidden');
+                 closeIcon.classList.add('hidden');
+            }
+        }
+
+        window.closeLoginModal = function() {
+            loginModal.classList.remove('visible', 'opacity-100');
+            loginModal.classList.add('invisible', 'opacity-0');
+            modalContent.classList.remove('scale-100', 'translate-y-0');
+            modalContent.classList.add('scale-95', 'translate-y-10');
+        }
+
+        // --- 6. Generación Dinámica de Rubros (Infinite Scroll) ---
+        const rubros = [
+            { nombre: "Agroindustria", icon: "tractor" },
+            { nombre: "Minería", icon: "building-2" },
+            { nombre: "Tecnología", icon: "cpu" },
+            { nombre: "Retail", icon: "shopping-bag" },
+            { nombre: "Salud", icon: "stethoscope" },
+            { nombre: "Automotriz", icon: "car" }
+        ];
+
+        const marquee = document.getElementById('marquee');
+        
+        // Función para crear tarjeta
+        function createCard(rubro) {
+            return `
+                <div class="inline-flex flex-col items-center justify-center mx-4 sm:mx-8 w-48 sm:w-56 p-6 rounded-2xl bg-gray-50 border border-gray-100 group hover:border-emerald-200 transition-colors">
+                    <div class="w-12 h-12 bg-white text-emerald-600 rounded-full flex items-center justify-center mb-3 shadow-sm group-hover:scale-110 transition-transform">
+                        <i data-lucide="${rubro.icon}" class="w-6 h-6"></i>
+                    </div>
+                    <h4 class="font-bold text-gray-900 text-sm sm:text-base">${rubro.nombre}</h4>
+                </div>
+            `;
+        }
+
+        // Repetimos 3 veces para efecto infinito
+        let cardsHtml = '';
+        for(let i=0; i<3; i++) {
+            rubros.forEach(rubro => {
+                cardsHtml += createCard(rubro);
+            });
+        }
+        marquee.innerHTML = cardsHtml;
+        
+        // Re-inicializar iconos para el contenido dinámico
+        lucide.createIcons();
+
+    </script>
+</body>
+</html>
